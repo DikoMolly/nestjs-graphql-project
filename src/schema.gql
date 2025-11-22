@@ -1,0 +1,71 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  id: Int!
+  username: String!
+  password: String!
+}
+
+type SubDepartment {
+  id: Int!
+  name: String!
+  department: Department!
+}
+
+type Department {
+  id: Int!
+  name: String!
+  subDepartments: [SubDepartment!]
+}
+
+type Query {
+  getDepartments: [Department!]!
+  getSubDepartments: [SubDepartment!]!
+}
+
+type Mutation {
+  login(input: LoginInput!): String!
+  register(input: RegisterUserInput!): User!
+  createDepartment(input: CreateDepartmentInput!): Department!
+  updateDepartment(input: UpdateDepartmentInput!): Department!
+  deleteDepartment(id: Float!): Boolean!
+  createSubDepartment(input: CreateSubDepartmentInput!): SubDepartment!
+  updateSubDepartment(input: UpdateSubDepartmentInput!): SubDepartment!
+  deleteSubDepartment(id: Int!): Boolean!
+}
+
+input LoginInput {
+  username: String!
+  password: String!
+}
+
+input RegisterUserInput {
+  username: String!
+  password: String!
+}
+
+input CreateDepartmentInput {
+  name: String!
+  subDepartments: [SubDepartmentInput!]
+}
+
+input SubDepartmentInput {
+  name: String!
+}
+
+input UpdateDepartmentInput {
+  id: Int!
+  name: String!
+}
+
+input CreateSubDepartmentInput {
+  name: String!
+  departmentId: Int!
+}
+
+input UpdateSubDepartmentInput {
+  id: Int!
+  name: String!
+}
