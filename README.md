@@ -150,10 +150,7 @@ mutation {
 Delete Department
 
 mutation {
-  deleteDepartment(id: 1) {
-    id
-    name
-  }
+  deleteDepartment(id: 11)
 }
 
 Sub-Departments (Optional CRUD)

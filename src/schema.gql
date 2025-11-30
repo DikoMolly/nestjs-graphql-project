@@ -20,8 +20,19 @@ type Department {
   subDepartments: [SubDepartment!]
 }
 
+type PaginationMeta {
+  total: Int!
+  page: Int!
+  lastPage: Int!
+}
+
+type DepartmentPaginationResponse {
+  data: [Department!]!
+  meta: PaginationMeta!
+}
+
 type Query {
-  getDepartments: [Department!]!
+  getDepartments(page: Float, limit: Float): DepartmentPaginationResponse!
   getSubDepartments: [SubDepartment!]!
 }
 

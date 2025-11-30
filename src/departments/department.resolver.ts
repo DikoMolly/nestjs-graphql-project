@@ -5,6 +5,7 @@ import { UpdateDepartmentInput } from './dto/update-department.input';
 import { Department } from './entities/department.entity';
 import { UseGuards } from '@nestjs/common';
 import { GqlAuthGuard } from '../auth/gql-auth.guard';
+import { DepartmentPaginationResponse } from './department-pagination';
 
 @Resolver(() => Department)
 export class DepartmentsResolver {
@@ -16,11 +17,15 @@ export class DepartmentsResolver {
         return this.departmentsService.create(input);
     }
 
-    @UseGuards(GqlAuthGuard)
-    @Query(() => [Department])
-    getDepartments() {
-        return this.departmentsService.findAll();
+    
+    @Query(() => DepartmentPaginationResponse)
+    getDepartments(
+        @Args('page', { type: () => Number, nullable: true }) page: number = 1,
+        @Args('limit', { type: () => Number, nullable: true }) limit: number = 10,
+    ) {
+        return this.departmentsService.findAll(page, limit);
     }
+
 
     @UseGuards(GqlAuthGuard)
     @Mutation(() => Department)

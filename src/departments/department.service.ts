@@ -23,9 +23,25 @@ export class DepartmentsService {
         return this.departmentRepo.save(dept);
     }
 
-    findAll() {
-        return this.departmentRepo.find({ relations: ['subDepartments'] });
+
+    async findAll(page: number = 1, limit: number = 10) {
+        const [data, total] = await this.departmentRepo.findAndCount({
+            relations: ['subDepartments'],
+            skip: (page - 1) * limit,
+            take: limit,
+            order: { id: 'ASC' },
+        });
+
+        return {
+            data,
+            meta: {
+                total,
+                page,
+                lastPage: Math.ceil(total / limit),
+            },
+        };
     }
+
 
     async update(input: UpdateDepartmentInput) {
         const dept = await this.departmentRepo.findOne({ where: { id: input.id } });
